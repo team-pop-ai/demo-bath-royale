@@ -1,0 +1,73 @@
+[
+  {
+    "id": "br-sf-001",
+    "name": "Bath Royale Premium Shower Filter",
+    "description": "15-stage filtration system for chlorine removal and water purification",
+    "image_url": "https://via.placeholder.com/200x150/d97757/ffffff?text=Shower+Filter",
+    "components": [
+      "Main filter housing",
+      "15-stage filter cartridge",
+      "Chrome shower head",
+      "Teflon tape",
+      "Installation manual"
+    ],
+    "typical_issues": [
+      "Missing Teflon tape",
+      "Wrong finish (brass instead of chrome)",
+      "Cracked filter housing"
+    ]
+  },
+  {
+    "id": "br-tp-002",
+    "name": "Bath Royale Toilet Paper Holder - Brushed Nickel",
+    "description": "Wall-mounted toilet paper holder with contemporary design",
+    "image_url": "https://via.placeholder.com/200x150/8b8b8b/ffffff?text=TP+Holder",
+    "components": [
+      "Main mounting bracket",
+      "Toilet paper arm",
+      "Mounting screws (4pc)",
+      "Wall anchors (4pc)",
+      "Installation template"
+    ],
+    "typical_issues": [
+      "Missing mounting screws",
+      "Wrong finish (chrome sent instead of brushed nickel)",
+      "Bent toilet paper arm"
+    ]
+  },
+  {
+    "id": "br-tb-003",
+    "name": "Bath Royale Towel Bar 24-inch Chrome",
+    "description": "Contemporary 24-inch towel bar with polished chrome finish",
+    "image_url": "https://via.placeholder.com/200x150/c0c0c0/ffffff?text=Towel+Bar",
+    "components": [
+      "Towel bar (24-inch)",
+      "Left mounting bracket",
+      "Right mounting bracket",
+      "Mounting screws (6pc)",
+      "Wall anchors (6pc)"
+    ],
+    "typical_issues": [
+      "Wrong size (18-inch instead of 24-inch)",
+      "Missing mounting hardware",
+      "Scratched chrome finish"
+    ]
+  },
+  {
+    "id": "br-rh-004",
+    "name": "Bath Royale Robe Hook Brushed Gold",
+    "description": "Single robe hook with luxury brushed gold finish",
+    "image_url": "https://via.placeholder.com/200x150/ffd700/ffffff?text=Robe+Hook",
+    "components": [
+      "Robe hook",
+      "Mounting plate",
+      "Mounting screws (2pc)",
+      "Wall anchors (2pc)"
+    ],
+    "typical_issues": [
+      "Wrong finish (brushed nickel instead of brushed gold)",
+      "Missing wall anchors",
+      "Loose mounting plate"
+    ]
+  }
+]

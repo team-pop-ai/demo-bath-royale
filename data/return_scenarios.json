@@ -1,0 +1,38 @@
+[
+  {
+    "scenario_name": "Missing Hardware",
+    "original_product_id": "br-sf-001",
+    "return_description": "Customer returned shower filter but Teflon tape and installation manual are missing",
+    "expected_discrepancy": "Incomplete return - missing accessories"
+  },
+  {
+    "scenario_name": "Wrong Finish",
+    "original_product_id": "br-tp-002",
+    "return_description": "Customer ordered brushed nickel toilet paper holder but returned chrome finish",
+    "expected_discrepancy": "Wrong item - finish mismatch"
+  },
+  {
+    "scenario_name": "Wrong Size",
+    "original_product_id": "br-tb-003",
+    "return_description": "Customer ordered 24-inch towel bar but returned 18-inch version",
+    "expected_discrepancy": "Wrong item - size mismatch"
+  },
+  {
+    "scenario_name": "Damaged Item",
+    "original_product_id": "br-rh-004",
+    "return_description": "Robe hook returned with visible scratches on brushed gold finish",
+    "expected_discrepancy": "Customer damage - not eligible for full refund"
+  },
+  {
+    "scenario_name": "Completely Different Product",
+    "original_product_id": "br-sf-001",
+    "return_description": "Customer ordered shower filter but returned a towel bar",
+    "expected_discrepancy": "Wrong item - completely different product"
+  },
+  {
+    "scenario_name": "Legitimate Return",
+    "original_product_id": "br-tp-002",
+    "return_description": "Customer returned correct brushed nickel toilet paper holder with all components",
+    "expected_discrepancy": "None - legitimate return"
+  }
+]

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bath Royale Return Verification Agent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: #faf9f5;
+            color: #333;
+        }
+
+        .header {
+            background: #ffffff;
+            padding: 24px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #d97757;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 24px;
+            padding: 24px;
+        }
+
+        .sidebar {
+            flex: 0 0 320px;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 24px;
+            height: fit-content;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 16px;
+            color: #333;
+            font-size: 18px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .product-item {
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .product-item:hover {
+            border-color: #d97757;
+        }
+
+        .product-item.selected {
+            border-color: #d97757;
+            background-color: #fff5f3;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .product-components {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .upload-section {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .upload-area {
+            border: 2px dashed #d0d0d0;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .upload-area.dragover {
+            border-color: #d97757;
+            background-color: #fff5f3;
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            color: #d0d0d0;
+            margin-bottom: 16px;
+        }
+
+        .upload-text {
+            color: #666;
+            margin-bottom: 16px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-btn {
+            background: #d97757;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .upload-btn:hover {
+            background: #c7634a;
+        }
+
+        .upload-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .results-section {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 24px;
+            display: none;
+        }
+
+        .results-section.visible {
+            display: block;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #d97757;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .analysis-result {
+            background: #f8f9fa;
+            border-left: 4px solid #d97757;
+            padding: 20px;
+            border-radius: 0 6px 6px 0;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+
+        .copy-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 16px;
+            font-size: 14px;
+        }
+
+        .copy-btn:hover {
+            background: #218838;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 16px;
+            border-radius: 6px;
+            border-left: 4px solid #dc3545;
+        }
+
+        .selected-product-info {
+            background: #e8f5e8;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .selected-product-info.visible {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Bath Royale Return Verification Agent</h1>
+        <p>AI-powered return analysis and dispute ticket generation</p>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <h2>Select Original Product</h2>
+            <div class="product-grid" id="productGrid">
+                <!-- Products loaded dynamically -->
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="upload-section">
+                <div class="selected-product-info" id="selectedProductInfo">
+                    <h3 id="selectedProductName"></h3>
+                    <p id="selectedProductDesc"></p>
+                    <p><strong>Components:</strong> <span id="selectedProductComponents"></span></p>
+                </div>
+
+                <h2>Upload Return Photo</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📷</div>
+                    <div class="upload-text">Drag and drop return photo here, or click to browse</div>
+                    <button class="upload-btn" id="uploadBtn" disabled>Choose File</button>
+                    <input type="file" class="file-input" id="fileInput" accept="image/*">
+                </div>
+                <button class="upload-btn" id="analyzeBtn" disabled style="margin-top: 16px;">Analyze Return</button>
+            </div>
+
+            <div class="results-section" id="resultsSection">
+                <h2>Analysis Results</h2>
+                <div id="resultsContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedProductId = null;
+        let uploadedFile = null;
+        let products = [];
+
+        // Load products on page load
+        async function loadProducts() {
+            try {
+                const response = await fetch('/api/products');
+                const data = await response.json();
+                products = data.products;
+                renderProducts();
+            } catch (error) {
+                console.error('Failed to load products:', error);
+            }
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+
+            products.forEach(product => {
+                const item = document.createElement('div');
+                item.className = 'product-item';
+                item.dataset.productId = product.id;
+                item.innerHTML = `
+                    <img src="${product.image_url}" alt="${product.name}" class="product-image" onerror="this.src='data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"80\" viewBox=\"0 0 100 80\"><rect width=\"100\" height=\"80\" fill=\"%23f0f0f0\"/><text x=\"50\" y=\"40\" text-anchor=\"middle\" fill=\"%23999\" font-family=\"Arial\" font-size=\"12\">No Image</text></svg>'">
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-components">${product.components.slice(0, 3).join(', ')}</div>
+                `;
+                item.addEventListener('click', () => selectProduct(product));
+                grid.appendChild(item);
+            });
+        }
+
+        function selectProduct(product) {
+            selectedProductId = product.id;
+            
+            // Update selected state
+            document.querySelectorAll('.product-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            document.querySelector(`[data-product-id="${product.id}"]`).classList.add('selected');
+
+            // Show product info
+            const info = document.getElementById('selectedProductInfo');
+            document.getElementById('selectedProductName').textContent = product.name;
+            document.getElementById('selectedProductDesc').textContent = product.description;
+            document.getElementById('selectedProductComponents').textContent = product.components.join(', ');
+            info.classList.add('visible');
+
+            // Enable upload if file is ready
+            updateAnalyzeButton();
+        }
+
+        // File upload handling
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadBtn.addEventListener('click', () => fileInput.click());
+
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Please select an image file');
+                return;
+            }
+
+            uploadedFile = file;
+            document.querySelector('.upload-text').textContent = `Selected: ${file.name}`;
+            updateAnalyzeButton();
+        }
+
+        function updateAnalyzeButton() {
+            const canAnalyze = selectedProductId && uploadedFile;
+            analyzeBtn.disabled = !canAnalyze;
+            uploadBtn.disabled = !selectedProductId;
+            
+            if (selectedProductId) {
+                uploadBtn.textContent = uploadedFile ? `Change File (${uploadedFile.name})` : 'Choose File';
+            }
+        }
+
+        // Analysis
+        analyzeBtn.addEventListener('click', analyzeReturn);
+
+        async function analyzeReturn() {
+            if (!selectedProductId || !uploadedFile) return;
+
+            const resultsSection = document.getElementById('resultsSection');
+            const resultsContent = document.getElementById('resultsContent');
+            
+            resultsSection.classList.add('visible');
+            resultsContent.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <div>Analyzing return photo with AI...</div>
+                </div>
+            `;
+
+            try {
+                const formData = new FormData();
+                formData.append('product_id', selectedProductId);
+                formData.append('return_file', uploadedFile);
+
+                const response = await fetch('/verify-return', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    resultsContent.innerHTML = `
+                        <div class="analysis-result" id="analysisText">${result.analysis}</div>
+                        <button class="copy-btn" onclick="copyToClipboard()">Copy Dispute Ticket</button>
+                    `;
+                } else {
+                    resultsContent.innerHTML = `
+                        <div class="error">
+                            Analysis failed: ${result.error}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultsContent.innerHTML = `
+                    <div class="error">
+                        Network error: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        function copyToClipboard() {
+            const text = document.getElementById('analysisText').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.style.background = '#28a745';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                }, 2000);
+            });
+        }
+
+        // Initialize
+        loadProducts();
+    </script>
+</body>
+</html>
